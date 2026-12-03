@@ -76,11 +76,47 @@ h2{font-size:clamp(26px,6.5vw,42px)}
 .pg u{display:block;height:8px;width:62%;background:var(--ln);border-radius:4px}.pg u.s{width:36%;opacity:.5}.pg u.c{margin:0 auto}
 .cube{width:74px;height:74px;margin:26px auto 14px;background:linear-gradient(135deg,var(--red),#5a0010);border:2px solid #fff;transform:rotateX(55deg) rotateZ(35deg);box-shadow:0 32px 32px rgba(255,16,48,.4);animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotateX(55deg) rotateZ(395deg)}}
-.t-store{--bg:#f6f2ef;--a:#ff1030;--b:#7a0016;--c:#e3dad6;--ln:#222}
 .t-port{--bg:#111;--a:#ff1030;--b:#3a0008;--c:#2b2b2b;--ln:#fff}
 .t-cafe{--bg:#f1e3cf;--a:#8a5a33;--b:#5b3a1f;--c:#d9bf9c;--ln:#3a2410}
 .t-3d{--bg:#08030a;--ln:#fff}
-.t-biz{--bg:#eef3f8;--a:#0b3a6b;--b:#1ea1c7;--c:#d3dde8;--ln:#0b1f3a}
+/* new examples */
+.t-jewel{--bg:#12090f;--ln:#fff}
+.t-perfume{--bg:#f3e9ee;--ln:#3a1a2a}
+.t-speaker{--bg:#0a0f14;--ln:#fff}
+.t-fashion{--bg:#e9e6e1;--ln:#222}
+.ex{position:relative;height:120px;overflow:hidden}
+.shell{position:absolute;left:50%;bottom:6px;width:84px;height:46px;margin-left:-42px;border-radius:84px 84px 12px 12px;background:linear-gradient(#f0d3df,#b9849b);transform-origin:50% 100%;animation:jwOpen 4s ease-in-out infinite}
+.pearl{position:absolute;left:50%;top:-12px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#e6dce6 60%,#b9a9bd);box-shadow:0 0 14px rgba(255,255,255,.6);animation:jwRise 4s ease-in-out infinite}
+.beads{position:absolute;left:0;right:0;top:14px;display:flex;justify-content:center;gap:6px}
+.beads i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#d8cbd9);opacity:0;animation:jwBead 4s ease-in-out infinite}
+.beads i:nth-child(2){animation-delay:.2s}.beads i:nth-child(3){animation-delay:.4s}.beads i:nth-child(4){animation-delay:.6s}.beads i:nth-child(5){animation-delay:.8s}.beads i:nth-child(6){animation-delay:1s}.beads i:nth-child(7){animation-delay:1.2s}
+@keyframes jwOpen{0%,100%{transform:scaleY(1)}40%,60%{transform:scaleY(.8)}}
+@keyframes jwRise{0%,20%{transform:translateY(8px)}50%,70%{transform:translateY(-22px)}100%{transform:translateY(8px)}}
+@keyframes jwBead{0%,25%{opacity:0;transform:translateY(8px)}45%,85%{opacity:1;transform:none}100%{opacity:0}}
+.bottle{position:absolute;bottom:4px;width:44px;height:58px;border-radius:7px;background:linear-gradient(135deg,#fff,#e2bfce);border:1px solid #c79ab0;animation:pfSlide 5s ease-in-out infinite alternate}
+.bottle::before{content:"";position:absolute;left:12px;top:-16px;width:20px;height:14px;border-radius:4px;background:#3a1a2a;animation:pfCap 5s ease-in-out infinite alternate}
+.mist{position:absolute;left:calc(40% + 22px);top:34px;display:flex;gap:6px}
+.mist i{width:10px;height:10px;border-radius:50%;background:rgba(160,90,125,.45);animation:pfMist 2.4s ease-out infinite}
+.mist i:nth-child(2){animation-delay:.3s}.mist i:nth-child(3){animation-delay:.6s}
+@keyframes pfSlide{0%{left:62%}100%{left:40%}}
+@keyframes pfCap{0%,40%{transform:translateY(0)}100%{transform:translateY(-8px) rotate(-12deg)}}
+@keyframes pfMist{0%{opacity:0;transform:translate(0,6px) scale(.5)}40%{opacity:1}100%{opacity:0;transform:translate(26px,-14px) scale(1.8)}}
+.spk{position:absolute;left:50%;bottom:8px;width:112px;height:56px;margin-left:-56px;border-radius:10px;background:linear-gradient(#26313b,#10171d);border:1px solid #3d4b57;display:flex;justify-content:space-around;align-items:center;animation:spTilt 5s ease-in-out infinite alternate}
+.spk::before{content:"";position:absolute;left:34px;top:-12px;width:44px;height:12px;border:3px solid #3d4b57;border-bottom:0;border-radius:8px 8px 0 0}
+.spk i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#ff1030 0 22%,#0a0f14 24% 60%,#2b3844 62%);animation:spPulse 1s ease-in-out infinite}
+@keyframes spTilt{0%{transform:rotate(-12deg) translateX(24px)}100%{transform:none}}
+@keyframes spPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.jk{position:absolute;left:50%;bottom:10px;width:96px;height:72px;margin-left:-48px;background:#111;border-radius:12px 12px 6px 6px;animation:fsZoom 5s ease-in-out infinite}
+.jk b{position:absolute;top:6px;width:20px;height:58px;border-radius:9px;background:#2b2b2b}
+.jk b:nth-of-type(1){left:-14px;transform:rotate(14deg)}.jk b:nth-of-type(2){right:-14px;transform:rotate(-14deg)}
+.jk i{position:absolute;top:0;width:50%;height:100%;background:#3a3a3a}
+.jk i:nth-of-type(1){left:0;border-radius:12px 0 0 6px;animation:fsL 5s ease-in-out infinite}
+.jk i:nth-of-type(2){right:0;border-radius:0 12px 6px 0;animation:fsR 5s ease-in-out infinite}
+.jk::after{content:"";position:absolute;left:50%;top:0;width:2px;height:100%;margin-left:-1px;background:repeating-linear-gradient(#d0d0d0 0 3px,#555 3px 6px)}
+@keyframes fsL{0%,25%{transform:translateX(0)}55%,80%{transform:translateX(-7px)}100%{transform:translateX(0)}}
+@keyframes fsR{0%,25%{transform:translateX(0)}55%,80%{transform:translateX(7px)}100%{transform:translateX(0)}}
+@keyframes fsZoom{0%,40%{transform:scale(1)}70%,85%{transform:scale(1.35)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.ex,.ex *{animation:none!important}}
 .cap{padding:14px 4px 0}.cap h3{font-family:var(--d);font-weight:400;font-size:20px}.cap p{color:var(--muted);margin-top:4px;line-height:1.5}
 
 /* features + steps */
@@ -238,11 +274,13 @@ var words=['3D websites','Scroll animation','Custom design','Mobile ready','Fast
 for(var k=0;k<8;k++)words.forEach(function(w){m+='<span>'+w+'</span>'});
 document.getElementById('mq').innerHTML=m;
 var sites=[
-['store','Online store','A clean page to show and sell your products.','<div class="hb"><s class="orb"></s></div><div class="tl"><b></b><b></b><b></b></div><u></u>'],
 ['port','Portfolio','Show your work in a bold, simple layout.','<u></u><u class="s"></u><div class="tl g2"><b></b><b></b><b></b><b></b></div>'],
 ['cafe','Cafe or restaurant','Menu, hours and location in one place.','<div class="hb arch"></div><u></u><div class="tl r"><b></b><b></b><b></b></div>'],
 ['3d','3D landing page','Moving 3D objects that react as people scroll.','<div class="cube"></div><u class="c"></u><u class="c s"></u>'],
-['biz','Business website','A trusted home for your company online.','<div class="hb"></div><div class="tl"><b></b><b></b><b></b></div><u></u>']];
+['jewel','Jewelry shop','A pearl leaves its shell and builds a necklace as you scroll.','<div class="ex"><div class="beads"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="shell"><s class="pearl"></s></div></div><u></u><u class="s"></u>'],
+['perfume','Perfume shop','A bottle glides to the center, opens and sprays a mist.','<div class="ex"><div class="bottle"></div><div class="mist"><i></i><i></i><i></i></div></div><u></u><u class="s"></u>'],
+['speaker','Speaker and gadget shop','The speaker straightens up and the bass makes it pulse.','<div class="ex"><div class="spk"><i></i><i></i></div></div><u></u><u class="s"></u>'],
+['fashion','Fashion shop','A jacket zips open and zooms in on the fabric.','<div class="ex"><div class="jk"><b></b><b></b><i></i><i></i></div></div><u></u><u class="s"></u>']];
 document.getElementById('stack').innerHTML=sites.map(function(s){
  return '<div class="card3d"><div class="mock t-'+s[0]+'"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="pg">'+s[3]+'</div></div><div class="cap"><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div></div>'}).join('');
 
