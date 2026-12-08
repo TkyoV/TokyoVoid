@@ -269,7 +269,7 @@ nav{max-width:calc(100vw - 16px)}
 .lapw{position:relative;width:min(86vw,520px);aspect-ratio:16/11;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-18deg) scale(.82) translateY(40px);will-change:transform;margin-top:70px}
 .lbase{position:absolute;left:-4%;right:-4%;bottom:0;height:7%;border-radius:4px 4px 16px 16px;background:linear-gradient(#d8d8de,#8c8c96);box-shadow:0 30px 60px rgba(255,16,48,.35),0 6px 0 #55555e;transform-style:preserve-3d}
 .lbase::after{content:"";position:absolute;left:42%;right:42%;top:0;height:42%;border-radius:0 0 8px 8px;background:rgba(0,0,0,.28)}
-.llid{position:absolute;left:0;right:0;bottom:6.5%;height:92%;transform-origin:50% 100%;transform:rotateX(-96deg);transform-style:preserve-3d;will-change:transform;border-radius:12px 12px 4px 4px;background:#0c0c10;border:3px solid #2a2a31;box-shadow:0 0 0 2px #444,0 0 40px rgba(255,16,48,.25)}
+.llid{position:absolute;left:0;right:0;bottom:6.5%;height:92%;transform-origin:50% 100%;transform:rotateX(88deg);transform-style:preserve-3d;will-change:transform;border-radius:12px 12px 4px 4px;background:#0c0c10;border:3px solid #2a2a31;box-shadow:0 0 0 2px #444,0 0 40px rgba(255,16,48,.25)}
 .llid .back{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#2c2c34,#121216);backface-visibility:hidden;transform:rotateY(180deg);display:grid;place-items:center}
 .llid .back img{width:26%;opacity:.9;filter:drop-shadow(0 0 14px rgba(255,16,48,.7))}
 .lscr{position:absolute;inset:3%;border-radius:6px;overflow:hidden;background:#05050a;backface-visibility:hidden}
@@ -309,7 +309,7 @@ nav{max-width:calc(100vw - 16px)}
 .rcard.t-perfume .art{background:linear-gradient(90deg,transparent 40%,#c98aa8 40% 60%,transparent 60%) 50% 70%/100% 55% no-repeat,#f3e9ee}
 .rcard.t-speaker .art{background:radial-gradient(circle at 50% 38%,#222 0 14%,#555 15% 17%,transparent 18%),radial-gradient(circle at 50% 70%,#222 0 20%,#555 21% 23%,transparent 24%),#0a0f14}
 .rcard.t-fashion .art{background:linear-gradient(90deg,transparent 47%,#222 47% 53%,transparent 53%),linear-gradient(#cfcac2,#9b968e);}
-@media(prefers-reduced-motion:reduce){.lap,.ring{height:auto}.lap .pin,.ring .pin{position:static;height:90svh}.llid{transform:rotateX(-8deg)}.lapw{transform:rotateX(8deg) scale(.95)}}
+@media(prefers-reduced-motion:reduce){.lap,.ring{height:auto}.lap .pin,.ring .pin{position:static;height:90svh}.llid{transform:rotateX(-98deg)}.lapw{transform:rotateX(8deg) scale(.95)}}
 
 </style>
 <script type="application/ld+json">
@@ -362,7 +362,7 @@ nav{max-width:calc(100vw - 16px)}
 
   <div class="lap" id="lap">
     <div class="pin">
-      <div class="lt"><h2>Your website, <span class="hl">on every screen</span></h2><span class="lcap" id="lcap">Scroll to open it</span></div>
+      <div class="lt"><h2>Your website, <span class="hl">on every screen</span></h2><span class="lcap" id="lcap">A closed laptop</span></div>
       <div class="lapw" id="lapw">
         <div class="lglow" id="lglow"></div>
         <div class="lbase"></div>
@@ -623,19 +623,19 @@ show();
  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
  function lerp(a,b,k){return a+(b-a)*k}
  var cur={l:0,r:0},lastCap='',lastRc='';
- var caps=[[0,'Scroll to open it'],[.12,'Opening the lid'],[.4,'Your website wakes up'],[.55,'Scroll through it'],[.9,'Your website, live']];
+ var caps=[[0,'A closed laptop'],[.12,'Scroll to open it'],[.2,'Opening the lid'],[.5,'Your website wakes up'],[.6,'Scroll through it'],[.92,'Your website, live']];
  function frame(){
   if(home.classList.contains('active')){
    var tl=prog(lap),tr=prog(ring);
    cur.l=lerp(cur.l,tl,.12);cur.r=lerp(cur.r,tr,.12);
    var q=cur.l;
-   var open=ease(Math.min(1,Math.max(0,(q-.05)/.4)));
-   var lidAngle=-6-(1-open)*(90);
+   var open=ease(Math.min(1,Math.max(0,(q-.14)/.36)));
+   var lidAngle=88-open*186;
    llid.style.transform='rotateX('+lidAngle+'deg)';
    var flat=ease(Math.min(1,Math.max(0,(q-.02)/.5)));
    var sc=.82+flat*.2;
    lapw.style.transform='rotateX('+(58-flat*50)+'deg) rotateZ('+(-18+flat*18)+'deg) scale('+sc+') translateY('+(40-flat*40)+'px)';
-   var sp=Math.min(1,Math.max(0,(q-.5)/.45));
+   var sp=Math.min(1,Math.max(0,(q-.55)/.4));
    var h=lsite.offsetHeight-llid.offsetHeight*.9;
    lsite.style.transform='translateY('+(-sp*Math.max(0,h))+'px)';
    lglow.style.opacity=open>.6?1:0;
