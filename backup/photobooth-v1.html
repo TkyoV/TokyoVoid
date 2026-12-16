@@ -4,8 +4,198 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Photo Booth | Tokyo Void</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{--a:#ff1e3c;--b:#ffffff;--bg1:#050505;--bg2:#1a0006;--card:rgba(255,255,255,.07);--txt:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--txt);background:var(--bg1)}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;transition:background .6s;overflow-x:hidden;padding-bottom:40px}
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;background:var(--a);animation:float 12s ease-in-out infinite}
+.orb:nth-child(1){width:260px;height:260px;left:-60px;top:10%}
+.orb:nth-child(2){width:300px;height:300px;right:-80px;top:50%;animation-delay:-4s;background:var(--b);opacity:.18}
+.orb:nth-child(3){width:220px;height:220px;left:30%;bottom:-60px;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-40px) scale(1.15)}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:18px}
+.top{text-align:center;padding:14px 0 6px}
+.brand{font-weight:900;font-size:34px;letter-spacing:1px}
+.brand span{color:var(--a);text-shadow:0 0 18px var(--a)}
+.sub{opacity:.7;font-size:14px;margin-top:4px}
+.back{display:inline-block;margin:6px 0;color:#fff;opacity:.7;text-decoration:none;font-size:14px}
+.card{background:var(--card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px;margin-top:16px;animation:rise .7s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+h2{margin:0 0 10px;font-size:18px}
+.themes{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.th{flex:0 0 auto;width:78px;scroll-snap-align:start;text-align:center;font-size:12px;cursor:pointer}
+.th i{display:block;width:78px;height:78px;border-radius:18px;border:2px solid transparent;margin-bottom:5px;transition:.25s}
+.th.on i{border-color:#fff;transform:scale(1.07);box-shadow:0 0 18px var(--a)}
+button{font:inherit;border:0;border-radius:16px;padding:14px 18px;font-weight:700;color:#fff;background:var(--a);cursor:pointer;width:100%;transition:transform .15s,opacity .2s;box-shadow:0 0 22px rgba(255,30,60,.35)}
+button:active{transform:scale(.97)}
+button.ghost{background:rgba(255,255,255,.12);box-shadow:none}
+button:disabled{opacity:.4}
+.row{display:flex;gap:10px}
+input{font:inherit;width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#fff;text-align:center;letter-spacing:4px;font-weight:800;text-transform:uppercase}
+.vids{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vbox{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.15)}
+.vbox video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.vbox .tag{position:absolute;left:8px;bottom:8px;font-size:11px;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:10px}
+#count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:120px;font-weight:900;text-shadow:0 0 40px var(--a);z-index:5;pointer-events:none}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:50;transition:opacity .35s}
+.status{font-size:13px;opacity:.8;text-align:center;margin-top:10px;min-height:18px}
+.hide{display:none!important}
+#strip{width:100%;border-radius:14px;display:block}
+.code{font-size:34px;font-weight:900;letter-spacing:8px;text-align:center;color:var(--a);text-shadow:0 0 14px var(--a)}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s}
+.reveal.in{opacity:1;transform:none}
+</style>
 </head>
 <body>
-<!-- backup placeholder: full v1 is also available in git history -->
+<div id="bgfx"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<div id="flash"></div>
+<main>
+<div class="top">
+<a class="back" href="/">&larr; Tokyo Void</a>
+<div class="brand">Photo <span>Booth</span></div>
+<div class="sub">Two people. Two phones. One photo strip.</div>
+</div>
+
+<section class="card reveal" id="themeCard">
+<h2>Pick a theme</h2>
+<div class="themes" id="themes"></div>
+</section>
+
+<section class="card reveal" id="joinCard">
+<h2>Start a booth</h2>
+<button id="createBtn">Create a room</button>
+<div style="text-align:center;opacity:.6;margin:12px 0;font-size:13px">or join your partner</div>
+<div class="row">
+<input id="codeIn" maxlength="5" placeholder="CODE">
+<button id="joinBtn" class="ghost" style="width:auto">Join</button>
+</div>
+<div class="status" id="status1"></div>
+</section>
+
+<section class="card reveal hide" id="boothCard">
+<div class="code hide" id="codeShow"></div>
+<div class="status" id="status2">Waiting...</div>
+<div class="vids" style="margin-top:10px">
+<div class="vbox"><video id="vMe" autoplay playsinline muted></video><div class="tag">You</div></div>
+<div class="vbox"><video id="vThem" autoplay playsinline></video><div class="tag">Partner</div><div id="count"></div></div>
+</div>
+<div style="margin-top:12px"><button id="snapBtn" disabled>Take photos</button></div>
+</section>
+
+<section class="card reveal hide" id="resultCard">
+<h2>Your strip</h2>
+<canvas id="strip"></canvas>
+<div class="row" style="margin-top:12px">
+<button id="dlBtn">Download</button>
+<button id="againBtn" class="ghost">Again</button>
+</div>
+</section>
+</main>
+
+<script>
+const THEMES=[
+{n:"Void Red",a:"#ff1e3c",b:"#ffffff",c1:"#050505",c2:"#1a0006"},
+{n:"Neon Tokyo",a:"#ff2bd6",b:"#00e5ff",c1:"#0b0020",c2:"#1d0538"},
+{n:"Sakura",a:"#ff7aa8",b:"#ffe3ee",c1:"#2a0a18",c2:"#4a1230"},
+{n:"Ocean",a:"#18c8ff",b:"#a6f3ff",c1:"#001322",c2:"#00314d"},
+{n:"Forest",a:"#3dff8a",b:"#d6ffe6",c1:"#02110a",c2:"#06301a"},
+{n:"Sunset",a:"#ff8a1e",b:"#ffe0a8",c1:"#1c0600",c2:"#4a1500"},
+{n:"Gold",a:"#ffc83d",b:"#fff3cf",c1:"#0d0900",c2:"#2e2200"},
+{n:"Purple Haze",a:"#a855ff",b:"#e9d5ff",c1:"#0d0020",c2:"#25064d"},
+{n:"Mono",a:"#ffffff",b:"#9a9a9a",c1:"#000000",c2:"#161616"}
+];
+let theme=THEMES[0];
+const $=id=>document.getElementById(id);
+const tw=$("themes");
+THEMES.forEach((t,i)=>{
+const d=document.createElement("div");d.className="th"+(i==0?" on":"");
+d.innerHTML='<i style="background:linear-gradient(135deg,'+t.c1+','+t.a+')"></i>'+t.n;
+d.onclick=()=>{document.querySelectorAll(".th").forEach(x=>x.classList.remove("on"));d.classList.add("on");setTheme(t,true)};
+tw.appendChild(d)});
+function setTheme(t,send){
+theme=t;const r=document.documentElement.style;
+r.setProperty("--a",t.a);r.setProperty("--b",t.b);r.setProperty("--bg1",t.c1);r.setProperty("--bg2",t.c2);
+if(send&&conn&&conn.open)conn.send({type:"theme",i:THEMES.indexOf(t)})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+
+let peer,conn,local,isHost=false,remoteStream;
+const PFX="tokyovoid-pb-";
+function rid(){return Array.from({length:5},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.random()*32|0]).join("")}
+async function cam(){
+if(local)return local;
+local=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:720},height:{ideal:960}},audio:false});
+$("vMe").srcObject=local;return local}
+function show(){$("joinCard").classList.add("hide");$("boothCard").classList.remove("hide");$("boothCard").classList.add("in")}
+function status(s){$("status1").textContent=s;$("status2").textContent=s}
+
+$("createBtn").onclick=async()=>{
+try{await cam()}catch(e){return $("status1").textContent="Camera permission needed"}
+isHost=true;const code=rid();
+peer=new Peer(PFX+code);
+peer.on("open",()=>{show();$("codeShow").textContent=code;$("codeShow").classList.remove("hide");status("Share this code with your partner")});
+peer.on("error",e=>status("Error: "+e.type));
+peer.on("connection",c=>{conn=c;wire();});
+peer.on("call",call=>{call.answer(local);call.on("stream",s=>{$("vThem").srcObject=s;ready()})});
+};
+$("joinBtn").onclick=async()=>{
+const code=$("codeIn").value.trim().toUpperCase();if(code.length<5)return $("status1").textContent="Enter the 5 letter code";
+try{await cam()}catch(e){return $("status1").textContent="Camera permission needed"}
+peer=new Peer();
+peer.on("open",()=>{show();status("Connecting...");
+conn=peer.connect(PFX+code,{reliable:true});wire();
+const call=peer.call(PFX+code,local);call.on("stream",s=>{$("vThem").srcObject=s;ready()})});
+peer.on("error",e=>status("Error: "+e.type+" - check the code"));
+};
+function ready(){status("Connected! Pick a theme and take photos");$("snapBtn").disabled=false}
+function wire(){
+conn.on("open",()=>{if(isHost)conn.send({type:"theme",i:THEMES.indexOf(theme)})});
+conn.on("data",d=>{
+if(d.type=="theme")setTheme(THEMES[d.i],false);
+if(d.type=="snap")runShots();
+if(d.type=="shot")theirShots[d.n]=d.img;
+})}
+$("snapBtn").onclick=()=>{if(conn&&conn.open){conn.send({type:"snap"});runShots()}};
+
+let myShots=[],theirShots=[];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function grab(v){
+const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
+const x=c.getContext("2d");x.translate(c.width,0);x.scale(-1,1);x.drawImage(v,0,0);
+return c.toDataURL("image/jpeg",.85)}
+async function runShots(){
+$("snapBtn").disabled=true;myShots=[];theirShots=[];
+for(let n=0;n<3;n++){
+for(let k=3;k>0;k--){const c=$("count");c.style.display="flex";c.textContent=k;await sleep(900)}
+$("count").style.display="none";
+const f=$("flash");f.style.opacity=.9;setTimeout(()=>f.style.opacity=0,120);
+const img=grab($("vMe"));myShots[n]=img;
+const them=grab($("vThem"));theirShots[n]=them;
+await sleep(600)}
+await buildStrip();
+$("snapBtn").disabled=false}
+function load(s){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s})}
+async function buildStrip(){
+const W=900,pw=420,ph=560,pad=20,H=pad+3*(ph+pad)+110;
+const cv=$("strip");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,theme.c1);g.addColorStop(1,theme.c2);
+x.fillStyle=g;x.fillRect(0,0,W,H);
+x.strokeStyle=theme.a;x.lineWidth=6;x.strokeRect(8,8,W-16,H-16);
+for(let n=0;n<3;n++){
+const y=pad+n*(ph+pad)+10;
+const a=await load(myShots[n]),b=await load(theirShots[n]);
+x.drawImage(a,pad+10,y,pw,ph);x.drawImage(b,W-pw-pad-10,y,pw,ph);
+x.strokeStyle=theme.b;x.lineWidth=3;x.strokeRect(pad+10,y,pw,ph);x.strokeRect(W-pw-pad-10,y,pw,ph)}
+x.fillStyle=theme.b;x.font="bold 44px system-ui";x.textAlign="center";
+x.fillText("TOKYO",W/2-52,H-52);x.fillStyle=theme.a;x.fillText("VOID",W/2+88,H-52);
+x.fillStyle=theme.b;x.font="22px system-ui";x.fillText(new Date().toLocaleDateString(),W/2,H-18);
+$("resultCard").classList.remove("hide");$("resultCard").classList.add("in");
+$("resultCard").scrollIntoView({behavior:"smooth"})}
+$("dlBtn").onclick=()=>{const a=document.createElement("a");a.download="tokyovoid-photobooth.png";a.href=$("strip").toDataURL("image/png");a.click()};
+$("againBtn").onclick=()=>{$("resultCard").classList.add("hide");$("boothCard").scrollIntoView({behavior:"smooth"})};
+</script>
 </body>
 </html>
