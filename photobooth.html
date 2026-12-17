@@ -31,22 +31,22 @@ body.day .orb{background:radial-gradient(circle,#fff6c2,#ffd54a);box-shadow:0 0 
 body.day #tog{background:#8fd3ff}
 body.day #tog i{left:35px;background:#ffd54a;box-shadow:none}
 /* intro curtains */
-#intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#050505}
-.cur{position:absolute;top:0;bottom:0;width:50.5%;z-index:3;transition:transform 2.2s cubic-bezier(.77,0,.18,1);
-background:repeating-linear-gradient(90deg,#8d0801 0,#d90429 18px,#a30211 36px,#d90429 54px,#7a0000 72px)}
+#intro{position:fixed;top:0;left:0;width:100%;height:100vh;height:100dvh;overflow:hidden;z-index:100;display:flex;align-items:center;justify-content:center;background:#050505}
+.cur{position:absolute;top:0;bottom:0;width:51%;z-index:3;will-change:transform;transition:transform 2.2s cubic-bezier(.77,0,.18,1);
+background:repeating-linear-gradient(90deg,#8d0801 0,#d90429 4.5vw,#a30211 9vw,#d90429 13.5vw,#7a0000 18vw)}
 .cur:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 25%,transparent 75%,rgba(0,0,0,.6))}
 #cL{left:0;border-right:4px solid var(--gold);transform-origin:left}
 #cR{right:0;border-left:4px solid var(--gold);transform-origin:right}
-#intro.open #cL{transform:translateX(-102%)}
-#intro.open #cR{transform:translateX(102%)}
+#intro.open #cL{transform:translateX(-104%)}
+#intro.open #cR{transform:translateX(104%)}
 .valance{position:absolute;top:0;left:0;right:0;height:34px;z-index:4;background:linear-gradient(180deg,var(--gold),var(--gold2));border-bottom:4px solid #6b1010;box-shadow:0 6px 18px rgba(0,0,0,.6)}
-.stage{position:relative;z-index:2;text-align:center;padding:0 20px;display:flex;flex-direction:column;align-items:center}
-.stage img{width:min(260px,62vw);filter:drop-shadow(0 0 24px rgba(217,4,41,.7));opacity:0;transform:scale(.85);transition:1.2s}
+.stage{position:relative;z-index:2;text-align:center;padding:34px 20px 0;width:100%;display:flex;flex-direction:column;align-items:center}
+.stage img{width:min(220px,52vw);max-height:30vh;object-fit:contain;filter:drop-shadow(0 0 24px rgba(217,4,41,.7));opacity:0;transform:scale(.85);transition:1.2s}
 .stage h1{margin:18px 0 6px;font-size:clamp(24px,7vw,40px);letter-spacing:3px;opacity:0;transform:translateY(20px);transition:1s .4s}
 .stage h1 b{color:var(--red)}
 .stage p{margin:0;color:var(--gold);letter-spacing:5px;font-size:13px;text-transform:uppercase;opacity:0;transition:1s .8s}
 #intro.show .stage img,#intro.show .stage h1,#intro.show .stage p{opacity:1;transform:none}
-.bar{width:min(240px,60vw);height:5px;border-radius:5px;background:rgba(255,255,255,.15);margin-top:26px;overflow:hidden;opacity:0;transition:.6s 1s}
+.bar{width:min(220px,56vw);height:5px;border-radius:5px;background:rgba(255,255,255,.15);margin-top:26px;overflow:hidden;opacity:0;transition:.6s 1s}
 #intro.show .bar{opacity:1}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width 2.6s cubic-bezier(.3,.7,.3,1)}
 #intro.load .bar i{width:100%}
@@ -118,6 +118,14 @@ body.day .lock{color:#7a5a00}
 /* walker */
 #walk{position:fixed;left:0;bottom:8px;z-index:2;pointer-events:none;font-size:34px;animation:walk 24s linear infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
 @keyframes walk{from{transform:translateX(-80px)}to{transform:translateX(110vw)}}
+
+@media(max-width:480px){.valance{height:26px}.stage h1{font-size:clamp(22px,8vw,32px);letter-spacing:2px}.stage p{font-size:11px;letter-spacing:3px}}
+/* christmas */
+#walk{font-size:0;animation:none;bottom:auto;top:18%;left:0;white-space:nowrap}
+#walk .sl{display:inline-block;font-size:30px;animation:fly 16s linear infinite}
+@keyframes fly{0%{transform:translate(-40vw,0)}25%{transform:translate(0vw,-14px)}50%{transform:translate(35vw,6px)}75%{transform:translate(70vw,-12px)}100%{transform:translate(120vw,0)}}
+.snow{position:absolute;top:-10px;color:#fff;opacity:.8;animation:snowf linear infinite;font-size:14px}
+@keyframes snowf{to{transform:translateY(105vh) translateX(30px)}}
 </style>
 </head>
 <body class="lock">
@@ -149,7 +157,7 @@ body.day .lock{color:#7a5a00}
 </div>
 </section>
 
-<section class="card reveal" id="layoutCard">
+<section class="card hide" id="layoutCard">
 <h2>Pick a layout</h2>
 <div class="tabs" id="tabs"></div>
 <div class="car">
@@ -191,12 +199,13 @@ body.day .lock{color:#7a5a00}
 </div>
 </section>
 </main>
-<div id="walk">&#127918;</div>
+<div id="walk"><span class="sl">🦌🦌🛷🎅 🎁</span></div>
 <script>
 const $=id=>document.getElementById(id);
 /* sky */
 const sky=$("sky");
 for(let i=0;i<46;i++){const s=document.createElement("div");s.className="star";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*90+"%";s.style.animationDelay=(Math.random()*3)+"s";sky.appendChild(s)}
+for(let i=0;i<26;i++){const f=document.createElement("div");f.className="snow";f.textContent="\u2744";f.style.left=Math.random()*100+"%";f.style.animationDuration=(7+Math.random()*8)+"s";f.style.animationDelay=(-Math.random()*10)+"s";f.style.fontSize=(9+Math.random()*10)+"px";sky.appendChild(f)}
 for(let i=0;i<4;i++){const c=document.createElement("div");c.className="cloud";c.style.top=(8+i*18)+"%";c.style.animationDelay=(-i*10)+"s";c.style.animationDuration=(34+i*8)+"s";sky.appendChild(c)}
 $("tog").onclick=()=>{document.body.classList.toggle("day");try{localStorage.setItem("tv-day",document.body.classList.contains("day")?"1":"0")}catch(e){}};
 try{if(localStorage.getItem("tv-day")=="1")document.body.classList.add("day")}catch(e){}
@@ -250,8 +259,8 @@ $("pvn").textContent=L.n+" \u00b7 "+(L.cols*L.rows)+" Photos";$("pvs").textConte
 $("pvl").innerHTML=L.lock?'<span class="lock">Free for now. Ad unlock coming later</span>':"";
 sel=L}
 let sel=LAYOUTS[0];
-const tb=$("tabs");CATS.forEach(c=>{const b=document.createElement("button");b.className="tab"+(c==cat?" on":"");b.textContent=c;b.onclick=()=>{cat=c;idx=0;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.textContent==c));renderPV()};tb.appendChild(b)});
-$("prev").onclick=()=>{idx--;renderPV()};$("next").onclick=()=>{idx++;renderPV()};
+const tb=$("tabs");CATS.forEach(c=>{const b=document.createElement("button");b.className="tab"+(c==cat?" on":"");b.textContent=c;b.onclick=()=>{cat=c;idx=0;setTimeout(sendLayout,0);document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.textContent==c));renderPV()};tb.appendChild(b)});
+$("prev").onclick=()=>{idx--;renderPV();sendLayout()};$("next").onclick=()=>{idx++;renderPV();sendLayout()};function sendLayout(){if(isHost&&conn&&conn.open)conn.send({type:"layout",id:sel.id})}
 renderPV();
 
 /* live connection (engine kept from v1) */
@@ -262,7 +271,7 @@ async function cam(){
 if(local)return local;
 local=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:720},height:{ideal:960}},audio:false});
 $("vMe").srcObject=local;return local}
-function show(){$("joinCard").classList.add("hide");$("layoutCard").classList.add("hide");$("boothCard").classList.remove("hide");$("boothCard").classList.add("reveal","in")}
+function show(){$("joinCard").classList.add("hide");if(isHost){$("layoutCard").classList.remove("hide");$("layoutCard").classList.add("reveal","in")}else{$("layoutCard").classList.add("hide")}$("boothCard").classList.remove("hide");$("boothCard").classList.add("reveal","in")}
 function status(s){$("status1").textContent=s;$("status2").textContent=s}
 $("createBtn").onclick=async()=>{
 try{await cam()}catch(e){return $("status1").textContent="Camera permission needed"}
@@ -282,7 +291,7 @@ conn=peer.connect(PFX+code,{reliable:true});wire();
 const call=peer.call(PFX+code,local);call.on("stream",s=>{$("vThem").srcObject=s;ready()})});
 peer.on("error",e=>status("Error: "+e.type+" - check the code"));
 };
-function ready(){status("Connected! Take your photos");$("snapBtn").disabled=false;if(conn&&conn.open&&isHost)conn.send({type:"layout",id:sel.id})}
+function ready(){status(isHost?"Connected! Pick a layout, then take photos":"Connected! Host picks the layout");$("snapBtn").disabled=false;if(conn&&conn.open&&isHost)conn.send({type:"layout",id:sel.id})}
 function wire(){
 conn.on("open",()=>{if(isHost)conn.send({type:"layout",id:sel.id})});
 conn.on("data",d=>{
