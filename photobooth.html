@@ -121,7 +121,7 @@ body.day .lock{color:#7a5a00}
 
 @media(max-width:480px){.valance{height:26px}.stage h1{font-size:clamp(22px,8vw,32px);letter-spacing:2px}.stage p{font-size:11px;letter-spacing:3px}}
 /* christmas */
-#walk{font-size:0;animation:none;top:auto;bottom:6px;left:0;white-space:nowrap}
+#walk{font-size:0;animation:none;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);left:0;white-space:nowrap}
 #walk .sl{display:inline-block;font-size:30px;animation:fly 16s linear infinite}
 #walk{perspective:600px}
 #walk .rig{display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transform-style:preserve-3d;animation:tilt 5s ease-in-out infinite}
