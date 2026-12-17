@@ -121,7 +121,12 @@ body.day .lock{color:#7a5a00}
 
 @media(max-width:480px){.valance{height:26px}.stage h1{font-size:clamp(22px,8vw,32px);letter-spacing:2px}.stage p{font-size:11px;letter-spacing:3px}}
 /* christmas */
-#walk{font-size:0;animation:none;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);left:0;white-space:nowrap}
+/* mountains */
+body{--m1a:#26335f;--m1b:#141c3d;--m2a:#1b2548;--m2b:#0a0f26;--snow:#aebbe0;--pine:#070b1c}
+body.day{--m1a:#9db8d9;--m1b:#7f9cc2;--m2a:#6f8fb8;--m2b:#4f6f9a;--snow:#dfeaf7;--pine:#2f5d4a}
+#mtn{position:absolute;left:0;bottom:0;width:100%;height:calc(16vh + env(safe-area-inset-bottom,0px));min-height:90px;display:block;transition:opacity .6s}
+
+#walk{font-size:0;animation:none;top:auto;bottom:6px;left:0;white-space:nowrap}
 #walk .sl{display:inline-block;font-size:30px;animation:fly 16s linear infinite}
 #walk{perspective:600px}
 #walk .rig{display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transform-style:preserve-3d;animation:tilt 5s ease-in-out infinite}
@@ -139,7 +144,18 @@ body.day .lock{color:#7a5a00}
 </style>
 </head>
 <body class="lock">
-<div id="sky"><div class="orb"></div></div>
+<div id="sky"><div class="orb"></div><svg id="mtn" viewBox="0 0 400 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="mFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--m1a)"/><stop offset="1" stop-color="var(--m1b)"/></linearGradient>
+<linearGradient id="mNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--m2a)"/><stop offset="1" stop-color="var(--m2b)"/></linearGradient>
+<linearGradient id="mSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="var(--snow)"/></linearGradient>
+</defs>
+<path d="M0 120 L0 70 L45 38 L80 62 L130 22 L180 64 L225 40 L270 66 L320 30 L365 58 L400 44 L400 120 Z" fill="url(#mFar)"/>
+<path d="M130 22 L112 38 L124 35 L131 42 L139 34 L148 38 Z M320 30 L304 43 L314 41 L321 47 L329 41 L337 44 Z M45 38 L32 48 L41 46 L47 51 L54 46 L60 49 Z" fill="url(#mSnow)"/>
+<path d="M0 120 L0 92 L60 66 L110 90 L165 58 L225 92 L285 70 L340 94 L400 72 L400 120 Z" fill="url(#mNear)"/>
+<path d="M165 58 L148 72 L158 70 L166 77 L174 69 L183 72 Z M60 66 L47 77 L56 75 L62 81 L69 75 L75 78 Z M285 70 L271 81 L280 79 L286 85 L294 79 L300 82 Z" fill="url(#mSnow)"/>
+<g fill="var(--pine)"><path d="M20 120 L28 98 L36 120Z M32 120 L39 102 L46 120Z M210 120 L218 99 L226 120Z M222 120 L229 104 L236 120Z M350 120 L358 98 L366 120Z M362 120 L369 103 L376 120Z"/></g>
+</svg></div>
 <div id="flash"></div>
 <button id="tog" aria-label="Day or night"><i></i></button>
 <a class="back" href="/">&larr; Tokyo Void</a>
