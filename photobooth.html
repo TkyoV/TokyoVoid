@@ -123,6 +123,14 @@ body.day .lock{color:#7a5a00}
 /* christmas */
 #walk{font-size:0;animation:none;bottom:auto;top:18%;left:0;white-space:nowrap}
 #walk .sl{display:inline-block;font-size:30px;animation:fly 16s linear infinite}
+#walk .rig{display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.bob{animation:bob .8s ease-in-out infinite;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.legA{transform-box:fill-box;transform-origin:50% 0;animation:gal .5s ease-in-out infinite}
+.legB{transform-box:fill-box;transform-origin:50% 0;animation:gal .5s ease-in-out infinite reverse}
+@keyframes gal{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+.wave{transform-box:fill-box;transform-origin:100% 100%;animation:wv 1s ease-in-out infinite}
+@keyframes wv{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
 @keyframes fly{0%{transform:translate(-40vw,0)}25%{transform:translate(0vw,-14px)}50%{transform:translate(35vw,6px)}75%{transform:translate(70vw,-12px)}100%{transform:translate(120vw,0)}}
 .snow{position:absolute;top:-10px;color:#fff;opacity:.8;animation:snowf linear infinite;font-size:14px}
 @keyframes snowf{to{transform:translateY(105vh) translateX(30px)}}
@@ -199,7 +207,60 @@ body.day .lock{color:#7a5a00}
 </div>
 </section>
 </main>
-<div id="walk"><span class="sl">🦌🦌🛷🎅 🎁</span></div>
+<div id="walk"><span class="sl"><svg class="rig" viewBox="0 0 360 130" width="260" height="94" xmlns="http://www.w3.org/2000/svg">
+<g class="bob">
+<!-- reins -->
+<path d="M96 62 Q150 50 205 70" fill="none" stroke="#f5d76e" stroke-width="1.6"/>
+<path d="M30 58 Q60 50 96 62" fill="none" stroke="#f5d76e" stroke-width="1.6"/>
+<!-- reindeer 1 (front) -->
+<g class="deer" transform="translate(6,0)">
+<g class="legB"><path d="M44 78 L38 106" stroke="#7a4a26" stroke-width="4" stroke-linecap="round"/></g>
+<g class="legA"><path d="M52 78 L58 106" stroke="#7a4a26" stroke-width="4" stroke-linecap="round"/></g>
+<ellipse cx="62" cy="70" rx="26" ry="12" fill="#a8672f"/>
+<g class="legA"><path d="M80 76 L86 106" stroke="#7a4a26" stroke-width="4" stroke-linecap="round"/></g>
+<g class="legB"><path d="M72 78 L66 106" stroke="#7a4a26" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M82 62 L96 44" stroke="#a8672f" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="102" cy="40" rx="11" ry="8" fill="#b97636"/>
+<circle cx="106" cy="38" r="1.8" fill="#111"/>
+<circle cx="112" cy="42" r="3.6" fill="#e63946"/>
+<path d="M98 33 L94 20 M94 20 L88 14 M94 20 L99 13 M103 32 L106 19 M106 19 L112 14 M106 19 L101 12" stroke="#5b3a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M36 68 Q30 62 34 58" stroke="#a8672f" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<!-- reindeer 2 (back) -->
+<g class="deer" transform="translate(-52,6)" opacity=".95">
+<g class="legA"><path d="M44 78 L38 104" stroke="#6a3f20" stroke-width="4" stroke-linecap="round"/></g>
+<g class="legB"><path d="M52 78 L58 104" stroke="#6a3f20" stroke-width="4" stroke-linecap="round"/></g>
+<ellipse cx="62" cy="70" rx="26" ry="12" fill="#965a28"/>
+<g class="legB"><path d="M80 76 L86 104" stroke="#6a3f20" stroke-width="4" stroke-linecap="round"/></g>
+<g class="legA"><path d="M72 78 L66 104" stroke="#6a3f20" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M82 62 L96 44" stroke="#965a28" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="102" cy="40" rx="11" ry="8" fill="#a8672f"/>
+<circle cx="106" cy="38" r="1.8" fill="#111"/>
+<circle cx="112" cy="42" r="3" fill="#b0b0b0"/>
+<path d="M98 33 L94 20 M94 20 L88 14 M94 20 L99 13 M103 32 L106 19 M106 19 L112 14 M106 19 L101 12" stroke="#5b3a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</g>
+<!-- sleigh -->
+<g transform="translate(190,0)">
+<path d="M10 92 Q4 80 12 74 L16 78" stroke="#f5d76e" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M8 96 L128 96" stroke="#f5d76e" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M14 62 L118 62 Q124 82 112 92 L22 92 Q10 80 14 62 Z" fill="#d62839"/>
+<path d="M14 62 L118 62" stroke="#f5d76e" stroke-width="3"/>
+<path d="M30 92 L26 98 M100 92 L104 98" stroke="#f5d76e" stroke-width="2.4"/>
+<!-- gifts -->
+<rect x="22" y="48" width="18" height="14" fill="#2a9d8f"/><path d="M31 48 V62 M22 55 H40" stroke="#fff" stroke-width="2"/>
+<rect x="100" y="52" width="14" height="10" fill="#e9c46a"/><path d="M107 52 V62" stroke="#d62839" stroke-width="2"/>
+<!-- santa -->
+<rect x="52" y="40" width="32" height="24" rx="8" fill="#e63946"/>
+<circle cx="68" cy="30" r="10" fill="#f6c9a0"/>
+<path d="M58 34 Q68 50 78 34 Q68 42 58 34Z" fill="#fff"/>
+<path d="M57 26 Q58 12 70 12 Q82 14 79 26 Z" fill="#e63946"/>
+<rect x="56" y="24" width="24" height="5" rx="2.5" fill="#fff"/>
+<circle cx="84" cy="14" r="4" fill="#fff"/>
+<circle cx="64" cy="30" r="1.3" fill="#222"/><circle cx="72" cy="30" r="1.3" fill="#222"/>
+<g class="wave"><path d="M52 48 L40 38" stroke="#e63946" stroke-width="6" stroke-linecap="round"/><circle cx="38" cy="36" r="4" fill="#fff"/></g>
+</g>
+</g>
+</svg></span></div>
 <script>
 const $=id=>document.getElementById(id);
 /* sky */
