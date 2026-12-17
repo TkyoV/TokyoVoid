@@ -121,7 +121,7 @@ body.day .lock{color:#7a5a00}
 
 @media(max-width:480px){.valance{height:26px}.stage h1{font-size:clamp(22px,8vw,32px);letter-spacing:2px}.stage p{font-size:11px;letter-spacing:3px}}
 /* christmas */
-#walk{font-size:0;animation:none;bottom:auto;top:18%;left:0;white-space:nowrap}
+#walk{font-size:0;animation:none;top:auto;bottom:6px;left:0;white-space:nowrap}
 #walk .sl{display:inline-block;font-size:30px;animation:fly 16s linear infinite}
 #walk .rig{display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .bob{animation:bob .8s ease-in-out infinite;transform-origin:center}
@@ -131,7 +131,7 @@ body.day .lock{color:#7a5a00}
 @keyframes gal{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
 .wave{transform-box:fill-box;transform-origin:100% 100%;animation:wv 1s ease-in-out infinite}
 @keyframes wv{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
-@keyframes fly{0%{transform:translate(-40vw,0)}25%{transform:translate(0vw,-14px)}50%{transform:translate(35vw,6px)}75%{transform:translate(70vw,-12px)}100%{transform:translate(120vw,0)}}
+@keyframes fly{0%{transform:translate(-40vw,0)}25%{transform:translate(0vw,-6px)}50%{transform:translate(35vw,2px)}75%{transform:translate(70vw,-5px)}100%{transform:translate(120vw,0)}}
 .snow{position:absolute;top:-10px;color:#fff;opacity:.8;animation:snowf linear infinite;font-size:14px}
 @keyframes snowf{to{transform:translateY(105vh) translateX(30px)}}
 </style>
@@ -207,13 +207,26 @@ body.day .lock{color:#7a5a00}
 </div>
 </section>
 </main>
-<div id="walk"><span class="sl"><svg class="rig" viewBox="0 0 360 130" width="260" height="94" xmlns="http://www.w3.org/2000/svg">
+<div id="walk"><span class="sl"><svg class="rig" viewBox="0 0 380 130" width="270" height="92" xmlns="http://www.w3.org/2000/svg">
 <g class="bob">
 <!-- reins -->
-<path d="M96 62 Q150 50 205 70" fill="none" stroke="#f5d76e" stroke-width="1.6"/>
-<path d="M30 58 Q60 50 96 62" fill="none" stroke="#f5d76e" stroke-width="1.6"/>
+<path d="M130 70 Q190 52 250 62" fill="none" stroke="#f5d76e" stroke-width="1.6"/>
+<path d="M130 74 Q165 62 200 70" fill="none" stroke="#f5d76e" stroke-width="1.6"/>
+<!-- reindeer 2 (back) -->
+<g class="deer" transform="translate(176,6)" opacity=".95">
+<g class="legA"><path d="M44 78 L38 104" stroke="#6a3f20" stroke-width="4" stroke-linecap="round"/></g>
+<g class="legB"><path d="M52 78 L58 104" stroke="#6a3f20" stroke-width="4" stroke-linecap="round"/></g>
+<ellipse cx="62" cy="70" rx="26" ry="12" fill="#965a28"/>
+<g class="legB"><path d="M80 76 L86 104" stroke="#6a3f20" stroke-width="4" stroke-linecap="round"/></g>
+<g class="legA"><path d="M72 78 L66 104" stroke="#6a3f20" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M82 62 L96 44" stroke="#965a28" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="102" cy="40" rx="11" ry="8" fill="#a8672f"/>
+<circle cx="106" cy="38" r="1.8" fill="#111"/>
+<circle cx="112" cy="42" r="3" fill="#b0b0b0"/>
+<path d="M98 33 L94 20 M94 20 L88 14 M94 20 L99 13 M103 32 L106 19 M106 19 L112 14 M106 19 L101 12" stroke="#5b3a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</g>
 <!-- reindeer 1 (front) -->
-<g class="deer" transform="translate(6,0)">
+<g class="deer" transform="translate(238,0)">
 <g class="legB"><path d="M44 78 L38 106" stroke="#7a4a26" stroke-width="4" stroke-linecap="round"/></g>
 <g class="legA"><path d="M52 78 L58 106" stroke="#7a4a26" stroke-width="4" stroke-linecap="round"/></g>
 <ellipse cx="62" cy="70" rx="26" ry="12" fill="#a8672f"/>
@@ -226,21 +239,8 @@ body.day .lock{color:#7a5a00}
 <path d="M98 33 L94 20 M94 20 L88 14 M94 20 L99 13 M103 32 L106 19 M106 19 L112 14 M106 19 L101 12" stroke="#5b3a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
 <path d="M36 68 Q30 62 34 58" stroke="#a8672f" stroke-width="4" fill="none" stroke-linecap="round"/>
 </g>
-<!-- reindeer 2 (back) -->
-<g class="deer" transform="translate(-52,6)" opacity=".95">
-<g class="legA"><path d="M44 78 L38 104" stroke="#6a3f20" stroke-width="4" stroke-linecap="round"/></g>
-<g class="legB"><path d="M52 78 L58 104" stroke="#6a3f20" stroke-width="4" stroke-linecap="round"/></g>
-<ellipse cx="62" cy="70" rx="26" ry="12" fill="#965a28"/>
-<g class="legB"><path d="M80 76 L86 104" stroke="#6a3f20" stroke-width="4" stroke-linecap="round"/></g>
-<g class="legA"><path d="M72 78 L66 104" stroke="#6a3f20" stroke-width="4" stroke-linecap="round"/></g>
-<path d="M82 62 L96 44" stroke="#965a28" stroke-width="9" stroke-linecap="round"/>
-<ellipse cx="102" cy="40" rx="11" ry="8" fill="#a8672f"/>
-<circle cx="106" cy="38" r="1.8" fill="#111"/>
-<circle cx="112" cy="42" r="3" fill="#b0b0b0"/>
-<path d="M98 33 L94 20 M94 20 L88 14 M94 20 L99 13 M103 32 L106 19 M106 19 L112 14 M106 19 L101 12" stroke="#5b3a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-</g>
 <!-- sleigh -->
-<g transform="translate(190,0)">
+<g transform="translate(-6,0)">
 <path d="M10 92 Q4 80 12 74 L16 78" stroke="#f5d76e" stroke-width="3" fill="none" stroke-linecap="round"/>
 <path d="M8 96 L128 96" stroke="#f5d76e" stroke-width="3.5" stroke-linecap="round"/>
 <path d="M14 62 L118 62 Q124 82 112 92 L22 92 Q10 80 14 62 Z" fill="#d62839"/>
